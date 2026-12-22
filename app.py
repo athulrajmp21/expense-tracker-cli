@@ -1,11 +1,13 @@
-from flask import Flask
+from flask import Flask, render_template
+from main import load_expenses
 
-app = Flask("Expense Tracker")
+app = Flask(__name__)
 
 @app.route("/")
 def home():
-    return "Hello world"
+    expenses = load_expenses()
+    return render_template("index.html", expenses=expenses)
 
 
 if __name__ == "__main__":
-    app.run()
+    app.run(debug=True)
