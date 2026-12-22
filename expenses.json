@@ -4,5 +4,11 @@
     "Category": "Food",
     "Date": "22/12/26",
     "Note": "Lays"
+  },
+  {
+    "Amount": 50.0,
+    "Category": "Food",
+    "Date": "22/12/26",
+    "Note": "Dosa"
   }
 ]

@@ -51,13 +51,27 @@ def delete_expense(expenses):
         except ValueError:
             print("Enter a valid value!!")
 
+def total_by_category_expense(expenses):
+    if not expenses:
+        print("Empty list")
+        return 
+    totals = {}
+    for item in expenses:
+        category = item["Category"].lower()
+        totals[category] = totals.get(category, 0) + item["Amount"]
+
+    for category, amount in totals.items():
+        print(category.upper(), ":", amount)
+
+    
+
 def main():
     expenses = load_expenses()
     while True:
-        print("\n1.Add 2.List 3.Delete 4.Quit\n")
+        print("\n1.Add 2.List 3.Delete 4.Total by Category 5.Quit\n")
         choice = input("> ").strip()
 
-        if choice == "4":
+        if choice == "5":
             print("Will see you later, have a good day!!")
             break
 
@@ -67,6 +81,8 @@ def main():
             list_expenses(expenses)
         elif choice == "3":
             delete_expense(expenses)
+        elif choice == "4":
+            total_by_category_expense(expenses)
         else:
             print("Enter a valid input!!")
             continue
